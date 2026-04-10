@@ -7,6 +7,19 @@
 # General application configuration
 import Config
 
+config :marriage_saver, :scopes,
+  user: [
+    default: true,
+    module: MarriageSaver.Accounts.Scope,
+    assign_key: :current_scope,
+    access_path: [:user, :id],
+    schema_key: :user_id,
+    schema_type: :id,
+    schema_table: :users,
+    test_data_fixture: MarriageSaver.AccountsFixtures,
+    test_setup_helper: :register_and_log_in_user
+  ]
+
 config :daisy_ui_components, translate_function: &MarriageSaver.CoreComponents.translate_error/1
 
 config :marriage_saver,
